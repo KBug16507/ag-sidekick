@@ -1,0 +1,23 @@
+{
+  "ag-sidekick-capsule": {
+    "PreToolUse": [
+      {
+        "matcher": "ask_question|ask_user|request_user_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ./hooks/capture.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python3 ./hooks/capture.py",
+        "timeout": 5
+      }
+    ]
+  }
+}
