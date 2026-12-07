@@ -263,7 +263,7 @@ fn test_arch_graph_json_and_markdown_fallback() {
 
 #[test]
 fn test_capsule_builder_budget_and_workspace_isolation() {
-    let _guard = ENV_LOCK.lock().unwrap();
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let tmp = tempdir().unwrap();
     let runtime = tmp.path().join("runtime");
     fs::create_dir_all(&runtime).unwrap();
@@ -307,7 +307,7 @@ fn test_capsule_builder_budget_and_workspace_isolation() {
 
 #[test]
 fn test_transcript_discovery_view_file_and_ask_question() {
-    let _guard = ENV_LOCK.lock().unwrap();
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let tmp = tempdir().unwrap();
     let brain = tmp.path().join("brain");
     let conv_a = brain.join("conv-a").join(".system_generated").join("logs");
@@ -357,7 +357,7 @@ fn test_transcript_discovery_view_file_and_ask_question() {
 
 #[test]
 fn test_hook_handler_contracts_and_loop_guard() {
-    let _guard = ENV_LOCK.lock().unwrap();
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     std::env::remove_var("AG_SIDEKICK_INTERNAL");
     let tmp = tempdir().unwrap();
     let capsule = tmp.path().join("ag_capsule.md");
@@ -440,9 +440,10 @@ fn test_log_watcher_handles_partial_line_writes() {
 
 #[test]
 fn test_config_english_default_priority_and_toml_sections() {
-    let _guard = ENV_LOCK.lock().unwrap();
+    let _guard = ENV_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let tmp = tempdir().unwrap();
     std::env::set_var("XDG_CONFIG_HOME", tmp.path());
+    std::env::set_var("APPDATA", tmp.path());
     std::env::remove_var("AG_SIDEKICK_LANG");
     std::env::remove_var("AG_SIDEKICK_CAPSULE");
 

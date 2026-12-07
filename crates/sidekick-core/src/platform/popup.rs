@@ -39,7 +39,7 @@ pub fn detect_popup_backend(terminal_override: &str) -> String {
         if which::which("osascript").is_ok() {
             return "osascript".to_string();
         }
-        return "inline".to_string();
+        "inline".to_string()
     }
 
     #[cfg(windows)]
@@ -47,7 +47,7 @@ pub fn detect_popup_backend(terminal_override: &str) -> String {
         if which::which("wt.exe").is_ok() || which::which("wt").is_ok() {
             return "wt".to_string();
         }
-        return "cmd".to_string();
+        "cmd".to_string()
     }
 
     #[cfg(all(unix, not(target_os = "macos")))]

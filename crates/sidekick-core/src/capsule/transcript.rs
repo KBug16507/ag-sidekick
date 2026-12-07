@@ -542,15 +542,23 @@ pub fn discover_latest_transcript(
 
     let mut ws_needles: Vec<String> = Vec::new();
     if let Some(ws) = workspace {
-        let resolved = std::fs::canonicalize(ws).unwrap_or_else(|_| ws.to_path_buf());
-        let ws_str = resolved.to_string_lossy().into_owned();
-        for variant in [
-            ws_str.clone(),
-            ws_str.replace('\\', "\\\\"),
-            ws_str.replace('\\', "/"),
-        ] {
-            if !variant.is_empty() && !ws_needles.contains(&variant) {
-                ws_needles.push(variant);
+        let mut raw_paths = vec![ws.to_string_lossy().into_owned()];
+        if let Ok(resolved) = std::fs::canonicalize(ws) {
+            let res_str = resolved.to_string_lossy().into_owned();
+            if let Some(stripped) = res_str.strip_prefix(r"\\?\") {
+                raw_paths.push(stripped.to_string());
+            }
+            raw_paths.push(res_str);
+        }
+        for base in raw_paths {
+            for variant in [
+                base.clone(),
+                base.replace('\\', "\\\\"),
+                base.replace('\\', "/"),
+            ] {
+                if !variant.is_empty() && !ws_needles.contains(&variant) {
+                    ws_needles.push(variant);
+                }
             }
         }
     }

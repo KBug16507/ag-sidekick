@@ -36,6 +36,7 @@ fn test_cli_build_status_copy_and_workspace_isolation() {
             .args(args)
             .env("XDG_RUNTIME_DIR", &runtime)
             .env("XDG_CONFIG_HOME", &config)
+            .env("APPDATA", &config)
             .env("AG_SIDEKICK_BRAIN_DIR", &brain)
             .env_remove("AG_SIDEKICK_CAPSULE")
             .env_remove("AG_SIDEKICK_LANG")
