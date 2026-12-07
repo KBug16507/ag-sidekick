@@ -7,7 +7,7 @@ use serde_json::json;
 use sidekick_core::capsule::arch_graph::extract_architecture_context;
 use sidekick_core::capsule::builder::{build_capsule, count_words, CapsuleInput};
 use sidekick_core::capsule::code_context::{
-    build_targeted_code_context, extract_file_signatures, extract_mentioned_files, get_git_summary,
+    build_targeted_code_context, extract_file_signatures, get_git_summary,
 };
 use sidekick_core::capsule::transcript::{
     discover_latest_transcript, extract_recent_trail, format_ask_question_payload,
@@ -206,6 +206,7 @@ fn test_code_context_signatures_and_git_leading_space() {
 #[cfg(unix)]
 #[test]
 fn test_extract_mentioned_files_blocks_symlink_escape() {
+    use sidekick_core::capsule::code_context::extract_mentioned_files;
     let tmp = tempdir().unwrap();
     let outside = tmp.path().join("outside.py");
     fs::write(&outside, "SECRET = 1\n").unwrap();
