@@ -1,4 +1,4 @@
-> **This is an AI slop project** — I've included the [prompt](./PROMPT_REBUILD_BY_AI.md) so you can build it yourself. Just leave a ⭐ Star to support me!
+> **Built with AI agents to stop AI agents from wasting your tokens** — 100% AI-assisted, tested on real Linux (Wayland / Kitty) & Windows setups, with zero hidden magic: I shipped the full [rebuild prompt](./PROMPT_REBUILD_BY_AI.md) right in the repo so you can spin up or mod your own edition. Drop a ⭐ Star if it saves your context window and wallet!
 
 <div align="center">
 
