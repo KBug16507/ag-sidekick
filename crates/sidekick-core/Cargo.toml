@@ -1,0 +1,29 @@
+[package]
+name = "sidekick-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+regex.workspace = true
+chrono.workspace = true
+sha1.workspace = true
+dirs.workspace = true
+which.workspace = true
+walkdir.workspace = true
+tempfile.workspace = true
+url.workspace = true
+ureq.workspace = true
+portable-pty.workspace = true
+crossterm.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+libc.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+clipboard-win.workspace = true

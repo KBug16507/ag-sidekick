@@ -1,0 +1,41 @@
+[workspace]
+members = [
+    "crates/sidekick-core",
+    "crates/sidekick-cli",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/KBug16507/ag-sidekick"
+description = "Zero-idle-token local context capsule and side-channel explainer for Antigravity CLI and Desktop."
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+regex = "1"
+chrono = { version = "0.4", features = ["clock"] }
+sha1 = "0.10"
+dirs = "6"
+which = "7"
+walkdir = "2"
+tempfile = "3"
+url = "2"
+ureq = { version = "2.12", features = ["json"] }
+portable-pty = "0.8"
+clap = { version = "4", features = ["derive"] }
+ratatui = "0.29"
+crossterm = "0.28"
+unicode-width = "0.2"
+clipboard-win = "5"
+libc = "0.2"
+sidekick-core = { path = "crates/sidekick-core" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true

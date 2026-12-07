@@ -1,0 +1,28 @@
+[package]
+name = "sidekick-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description.workspace = true
+
+[[bin]]
+name = "ag-sidekick"
+path = "src/main.rs"
+
+[[bin]]
+name = "ag-sidekick-hook"
+path = "src/hook_main.rs"
+
+[dependencies]
+sidekick-core.workspace = true
+clap.workspace = true
+ratatui.workspace = true
+crossterm.workspace = true
+unicode-width.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+which.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

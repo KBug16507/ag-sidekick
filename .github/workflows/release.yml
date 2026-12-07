@@ -1,0 +1,75 @@
+name: Release (Windows, Linux, macOS)
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Build ${{ matrix.asset }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            asset: ag-sidekick-windows-x86_64.zip
+            is_windows: true
+          - os: ubuntu-latest
+            asset: ag-sidekick-linux-x86_64.tar.gz
+            is_windows: false
+          - os: macos-latest
+            asset: ag-sidekick-macos-aarch64.tar.gz
+            is_windows: false
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run Workspace Tests
+        run: cargo test --workspace
+
+      - name: Build Release Binaries
+        run: cargo build --release --workspace
+
+      - name: Package Windows ZIP
+        if: matrix.is_windows
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist/stage/plugin | Out-Null
+          Copy-Item target/release/ag-sidekick.exe dist/stage/
+          Copy-Item target/release/ag-sidekick-hook.exe dist/stage/
+          Copy-Item -Recurse plugin/* dist/stage/plugin/
+          Copy-Item README.md, LICENSE, PRIVACY.md dist/stage/
+          Compress-Archive -Path dist/stage/* -DestinationPath "dist/${{ matrix.asset }}" -Force
+
+      - name: Package Unix tar.gz
+        if: ${{ !matrix.is_windows }}
+        shell: bash
+        run: |
+          mkdir -p dist/stage/plugin
+          cp target/release/ag-sidekick target/release/ag-sidekick-hook dist/stage/
+          cp -r plugin/* dist/stage/plugin/
+          cp README.md LICENSE PRIVACY.md dist/stage/
+          tar -czf "dist/${{ matrix.asset }}" -C dist/stage .
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.asset }}

@@ -1,0 +1,12 @@
+{
+  "name": "ag-sidekick",
+  "displayName": "AG Sidekick",
+  "version": "0.2.0",
+  "description": "Zero-idle-token local context capsule and strictly read-only side-channel architecture explainer for Antigravity CLI, Desktop, and IDE.",
+  "author": {
+    "name": "KBug16507",
+    "url": "https://github.com/KBug16507"
+  },
+  "homepage": "https://github.com/KBug16507/ag-sidekick",
+  "repository": "https://github.com/KBug16507/ag-sidekick"
+}

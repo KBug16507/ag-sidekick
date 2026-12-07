@@ -1,14 +1,7 @@
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
+/target/
+plugin/bin/
 dist/
-build/
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
+dist-windows/
 .env
 .env.*
 !.env.example
